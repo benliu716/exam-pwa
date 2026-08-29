@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -7,66 +8,440 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <title>國營資訊類刷題王</title>
+
 <style>
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;color:#111827;background:#f3f4f6}
-*{box-sizing:border-box}body{margin:0}.app{max-width:760px;margin:auto;min-height:100vh;background:white}
-header{position:sticky;top:0;z-index:5;background:#111827;color:white;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
-h1{font-size:20px;margin:0}.screen{display:none;padding:20px}.screen.active{display:block}
-.card{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #00000008}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:12px;padding:13px 15px;background:#111827;color:white;font-size:15px;cursor:pointer}.btn.secondary{background:#e5e7eb;color:#111827}.btn.good{background:#166534}.btn.warn{background:#92400e}.btn.full{width:100%;margin-top:8px}
-.subject{font-weight:700;font-size:17px}.muted{color:#6b7280;font-size:14px}.q{font-size:18px;line-height:1.6}.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;border:1px solid #d1d5db;border-radius:12px;background:white;cursor:pointer}.opt.selected{border:2px solid #111827}.opt.correct{border-color:#16a34a;background:#f0fdf4}.opt.wrong{border-color:#dc2626;background:#fef2f2}
-textarea,input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font:inherit}textarea{min-height:190px;resize:vertical}
-.bar{height:10px;background:#e5e7eb;border-radius:10px;overflow:hidden}.bar>i{display:block;height:100%;background:#111827}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#e5e7eb;font-size:12px}.score{font-size:34px;font-weight:800}.bottom{display:flex;gap:8px;margin-top:15px}.bottom .btn{flex:1}.danger{color:#b91c1c}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.screen{padding:16px}}
+:root{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+  color:#111827;
+  background:#f3f4f6
+}
+*{box-sizing:border-box}
+body{margin:0}
+.app{
+  max-width:760px;
+  margin:auto;
+  min-height:100vh;
+  background:white
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#111827;
+  color:white;
+  padding:16px 18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+}
+h1{font-size:20px;margin:0}
+.screen{display:none;padding:20px}
+.screen.active{display:block}
+
+.card{
+  background:white;
+  border:1px solid #e5e7eb;
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0;
+  box-shadow:0 2px 8px #00000008
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px
+}
+
+.btn{
+  border:0;
+  border-radius:12px;
+  padding:13px 15px;
+  background:#111827;
+  color:white;
+  font-size:15px;
+  cursor:pointer
+}
+
+.btn.secondary{
+  background:#e5e7eb;
+  color:#111827
+}
+
+.btn.good{background:#166534}
+.btn.warn{background:#92400e}
+
+.btn.full{
+  width:100%;
+  margin-top:8px
+}
+
+.subject{
+  font-weight:700;
+  font-size:17px
+}
+
+.muted{
+  color:#6b7280;
+  font-size:14px
+}
+
+.q{
+  font-size:18px;
+  line-height:1.6
+}
+
+.opt{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:8px 0;
+  padding:13px;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  background:white;
+  cursor:pointer;
+  font-size:15px
+}
+
+.opt.correct{
+  border-color:#16a34a;
+  background:#f0fdf4
+}
+
+.opt.wrong{
+  border-color:#dc2626;
+  background:#fef2f2
+}
+
+textarea,input,select{
+  width:100%;
+  padding:12px;
+  border:1px solid #d1d5db;
+  border-radius:10px;
+  font:inherit
+}
+
+textarea{
+  min-height:190px;
+  resize:vertical
+}
+
+.bar{
+  height:10px;
+  background:#e5e7eb;
+  border-radius:10px;
+  overflow:hidden
+}
+
+.bar>i{
+  display:block;
+  height:100%;
+  background:#111827
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center
+}
+
+.pill{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:999px;
+  background:#e5e7eb;
+  font-size:12px
+}
+
+.score{
+  font-size:34px;
+  font-weight:800
+}
+
+.bottom{
+  display:flex;
+  gap:8px;
+  margin-top:15px
+}
+
+.bottom .btn{
+  flex:1
+}
+
+.year-btn,
+.subject-btn{
+  width:100%;
+  text-align:left;
+  margin:8px 0;
+  padding:16px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  background:white;
+  font-size:16px;
+  cursor:pointer
+}
+
+.year-btn{
+  font-weight:700
+}
+
+.subject-btn small{
+  display:block;
+  margin-top:5px;
+  color:#6b7280;
+  font-size:13px
+}
+
+.empty{
+  padding:25px;
+  text-align:center;
+  color:#6b7280
+}
+
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .screen{padding:16px}
+}
 </style>
+
 </head>
-<body><div class="app">
-<header><h1>國營資訊類刷題王</h1><button class="btn secondary" id="installBtn" style="display:none;padding:8px 10px">安裝</button></header>
+
+<body>
+
+<div class="app">
+
+<header>
+  <h1>國營資訊類刷題王</h1>
+  <button class="btn secondary" id="installBtn" style="display:none;padding:8px 10px">
+    安裝
+  </button>
+</header>
+
+<!-- 首頁 -->
 
 <section id="home" class="screen active">
-<div class="card"><div class="muted">114 國營資訊類｜PWA 第一版</div><h2>今天刷一回，慢慢累積分數</h2><p>選擇題自動判分；非選題可用評分規準自評，並保留錯題與統計。</p><button class="btn full" onclick="show('practice')">開始練習</button></div>
-<div class="grid">
-<button class="card" onclick="show('papers')">📚 歷屆試題</button>
-<button class="card" onclick="show('wrong')">❌ 錯題本</button>
-<button class="card" onclick="show('stats')">📊 學習統計</button>
-<button class="card" onclick="show('essay')">✍️ 非選題練習</button>
-</div>
-<div class="card"><b>建議加入的功能</b><ul><li>每日 20 題／模擬考倒數計時</li><li>依章節弱點出題</li><li>收藏與錯題重做</li><li>非選題評分規準＋AI 評分介面</li><li>題庫 JSON 匯入，之後可放入完整歷屆題庫</li></ul></div>
+
+  <div class="card">
+    <div class="muted">國營事業資訊類歷屆題庫</div>
+    <h2>今天刷一回，慢慢累積分數</h2>
+    <p>
+      依年份與科目整理歷屆題庫，
+      支援選擇題、非選題、錯題與學習統計。
+    </p>
+
+```
+<button class="btn full" onclick="openPractice()">
+  開始練習
+</button>
+```
+
+  </div>
+
+  <div class="grid">
+
+```
+<button class="card" onclick="openPapers()">
+  📚 歷屆試題
+</button>
+
+<button class="card" onclick="show('wrong')">
+  ❌ 錯題本
+</button>
+
+<button class="card" onclick="show('stats')">
+  📊 學習統計
+</button>
+
+<button class="card" onclick="openEssay()">
+  ✍️ 非選題練習
+</button>
+```
+
+  </div>
+
 </section>
+
+<!-- 練習選擇年份 -->
 
 <section id="practice" class="screen">
-<h2>選擇題練習</h2><div class="grid">
-<button class="btn" onclick="startMCQ('計算機原理')">計算機原理</button>
-<button class="btn" onclick="startMCQ('網路概論')">網路概論</button>
-<button class="btn" onclick="startMCQ('英文')">英文</button>
-</div><button class="btn secondary full" onclick="show('home')">返回</button>
+
+  <h2>選擇練習年份</h2>
+
+  <div id="practiceYears"></div>
+
+  <button class="btn secondary full" onclick="goBack()">
+    返回
+  </button>
+
 </section>
+
+<!-- 年份科目 -->
+
+<section id="subjects" class="screen">
+
+  <div class="row">
+    <h2 id="subjectYear"></h2>
+    <span class="pill">資訊類</span>
+  </div>
+
+  <div id="subjectList"></div>
+
+  <button class="btn secondary full" onclick="goBack()">
+    返回
+  </button>
+
+</section>
+
+<!-- 選擇題 -->
 
 <section id="mcq" class="screen">
-<div class="row"><span class="pill" id="mcqSubject"></span><span id="mcqNo"></span></div>
-<div class="card"><div class="q" id="mcqQ"></div><div id="options"></div><div id="feedback"></div>
-<div class="bottom"><button class="btn secondary" onclick="toggleStar()">⭐ 收藏</button><button class="btn" id="nextBtn" onclick="nextMCQ()" disabled>下一題</button></div></div>
+
+  <div class="row">
+    <span class="pill" id="mcqSubject"></span>
+    <span id="mcqNo"></span>
+  </div>
+
+  <div class="card">
+
+```
+<div class="q" id="mcqQ"></div>
+
+<div id="options"></div>
+
+<div id="feedback"></div>
+
+<div class="bottom">
+
+  <button class="btn secondary" onclick="toggleStar()">
+    ⭐ 收藏
+  </button>
+
+  <button class="btn" id="nextBtn" onclick="nextMCQ()" disabled>
+    下一題
+  </button>
+
+</div>
+```
+
+  </div>
+
 </section>
+
+<!-- 歷屆試題 -->
 
 <section id="papers" class="screen">
-<h2>歷屆試題</h2>
-<div class="card"><b>題庫架構</b><p>共同科目：國文（論文寫作）、英文（選擇題）</p><p>專業 A：計算機原理、網路概論（選擇題）</p><p>專業 B：資訊管理、程式設計（非選擇題）</p><p class="muted">目前內建的是示範題。完整歷屆題目可用 JSON 匯入，避免把未授權的整份試題直接複製進 App。</p></div>
-<div class="card"><h3>匯入自己的題庫</h3><input type="file" id="jsonFile" accept=".json"><p class="muted">格式範例見題庫資料夾的 questions.example.json。</p></div>
-<button class="btn secondary full" onclick="show('home')">返回</button>
+
+  <h2>📚 歷屆試題</h2>
+
+  <p class="muted">
+    選擇年份後，再選擇科目。
+  </p>
+
+  <div id="paperYears"></div>
+
+  <div class="card">
+
+```
+<h3>匯入自己的題庫</h3>
+
+<input type="file" id="jsonFile" accept=".json">
+
+<p class="muted">
+  可匯入符合本 App 格式的 JSON 題庫。
+</p>
+```
+
+  </div>
+
+  <button class="btn secondary full" onclick="goBack()">
+    返回
+  </button>
+
 </section>
+
+<!-- 非選題 -->
 
 <section id="essay" class="screen">
-<h2>非選題練習</h2><div class="card">
-<label>科目</label><select id="essaySubject"><option>資訊管理</option><option>程式設計</option><option>國文</option></select>
-<p class="q" id="essayQ"></p><button class="btn secondary full" onclick="newEssay()">換一題</button>
-</div>
-<div class="card"><textarea id="essayAns" placeholder="在這裡作答……"></textarea>
-<button class="btn full" onclick="gradeEssay()">依評分規準評估</button><div id="essayResult"></div></div>
-<button class="btn secondary full" onclick="show('home')">返回</button>
+
+  <h2>✍️ 非選題練習</h2>
+
+  <div class="card">
+
+```
+<label>年份</label>
+
+<select id="essayYear"></select>
+
+<label>科目</label>
+
+<select id="essaySubject"></select>
+
+<p class="q" id="essayQ"></p>
+
+<button class="btn secondary full" onclick="newEssay()">
+  換一題
+</button>
+```
+
+  </div>
+
+  <div class="card">
+
+```
+<textarea id="essayAns" placeholder="在這裡作答……"></textarea>
+
+<button class="btn full" onclick="gradeEssay()">
+  依評分規準評估
+</button>
+
+<div id="essayResult"></div>
+```
+
+  </div>
+
+  <button class="btn secondary full" onclick="goBack()">
+    返回
+  </button>
+
 </section>
 
-<section id="wrong" class="screen"><h2>錯題本</h2><div id="wrongList"></div><button class="btn secondary full" onclick="show('home')">返回</button></section>
+<!-- 錯題 -->
 
-<section id="stats" class="screen"><h2>學習統計</h2><div id="statsBox"></div><button class="btn secondary full" onclick="resetData()">清除本機紀錄</button><button class="btn secondary full" onclick="show('home')">返回</button></section>
+<section id="wrong" class="screen">
+
+  <h2>❌ 錯題本</h2>
+
+  <div id="wrongList"></div>
+
+  <button class="btn secondary full" onclick="goBack()">
+    返回
+  </button>
+
+</section>
+
+<!-- 統計 -->
+
+<section id="stats" class="screen">
+
+  <h2>📊 學習統計</h2>
+
+  <div id="statsBox"></div>
+
+  <button class="btn secondary full" onclick="resetData()">
+    清除本機紀錄
+  </button>
+
+  <button class="btn secondary full" onclick="goBack()">
+    返回
+  </button>
+
+</section>
+
 </div>
-<script src="app.js"></script></body></html>
+
+<script src="app.js"></script>
+
+</body>
+</html>
